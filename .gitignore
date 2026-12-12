@@ -1,0 +1,11 @@
+# Local uploads & session/temp files
+uploads/*
+!uploads/.gitkeep
+PHPSESSID=*
+*.zip
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
