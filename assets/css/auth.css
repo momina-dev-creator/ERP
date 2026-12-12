@@ -1,0 +1,199 @@
+/* ==========================================================================
+   DIZOORA ERP - AUTHENTICATION & SELECTION STYLES (RESPONSIVE)
+   ========================================================================== */
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    background: radial-gradient(circle at 50% 10%, var(--accent-a08) 0%, var(--bg-main) 70%);
+}
+
+.auth-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 480px;
+    padding: 36px 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.auth-logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--accent-gradient);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 1.3rem;
+}
+
+.auth-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Business Selection Page Layout */
+.selection-container {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.selection-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.selection-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.selection-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.business-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.business-type-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 36px 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.business-type-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--primary-gold);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px var(--accent-a20);
+}
+
+.business-icon-wrapper {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--accent-a12);
+    border: 1px solid var(--accent-a30);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--primary-gold);
+    transition: var(--transition);
+}
+
+.business-type-card:hover .business-icon-wrapper {
+    background: var(--primary-gold);
+    color: #FFFFFF;
+    transform: scale(1.08);
+}
+
+.business-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.business-card-desc {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    flex-grow: 1;
+}
+
+.type-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+}
+
+.business-type-card:hover .type-badge {
+    background: var(--accent-a20);
+    color: var(--gold-light);
+}
+
+@media (max-width: 768px) {
+    .business-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .selection-title {
+        font-size: 1.7rem;
+    }
+    .selection-subtitle {
+        font-size: 0.95rem;
+    }
+    .auth-card {
+        padding: 24px 18px;
+    }
+    .business-type-card {
+        padding: 28px 20px;
+    }
+}

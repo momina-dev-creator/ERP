@@ -1,0 +1,161 @@
+/**
+ * Dizoora ERP - shared look for the new service pages.
+ * Keeps the light navy/teal service theme used by the other service screens.
+ */
+
+.svc-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 10px 0;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, #F0FDFA 0%, #FFFFFF 45%);
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #14B8A6;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+}
+.svc-page .page-title { margin: 0; font-size: 1.2rem; font-weight: 800; color: #0F172A; }
+.svc-page .page-subtitle { margin: 2px 0 0; font-size: .8rem; color: #64748B; }
+.svc-page .page-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.svc-page .card { border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: 0 1px 3px rgba(15, 23, 42, .06); }
+.svc-page .card-title { color: #0F172A; }
+.svc-page .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.svc-page .card-link { font-size: .8rem; font-weight: 600; color: #0D9488; text-decoration: none; }
+
+.svc-page .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.svc-page .stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #0EA5E9;
+    border-radius: 8px;
+}
+.svc-page .stat-card:nth-child(2) { border-top-color: #14B8A6; }
+.svc-page .stat-card:nth-child(3) { border-top-color: #8B5CF6; }
+.svc-page .stat-card:nth-child(4) { border-top-color: #F59E0B; }
+.svc-page .stat-title { font-size: .68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #64748B; }
+.svc-page .stat-value { font-size: 1.3rem; font-weight: 800; color: #0F172A; margin-top: 2px; }
+
+.svc-page .table-responsive { overflow-x: auto; }
+.svc-page .data-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.svc-page .data-table thead th {
+    background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+    color: #FFFFFF;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    padding: 9px 12px;
+    white-space: nowrap;
+    border-bottom: 3px solid #0EA5E9;
+}
+.svc-page .data-table tbody td {
+    padding: 8px 12px;
+    font-size: .84rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #EEF2F7;
+}
+.svc-page .data-table tbody tr:nth-child(even) { background: #F8FAFC; }
+.svc-page .data-table tbody tr:hover { background: #F0F9FF; }
+.svc-page .data-table code { background: #E0F2FE; color: #0369A1; padding: 2px 6px; border-radius: 4px; font-size: .76rem; font-weight: 700; white-space: nowrap; }
+
+.svc-page .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    font-size: .68rem;
+    font-weight: 700;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+}
+.svc-page .badge-success { background: #DCFCE7; color: #15803D; border-color: #BBF7D0; }
+.svc-page .badge-danger { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
+.svc-page .badge-warning { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+.svc-page .badge-info { background: #E0F2FE; color: #0369A1; border-color: #BAE6FD; }
+.svc-page .badge-secondary { background: #EDE9FE; color: #6D28D9; border-color: #DDD6FE; }
+
+.svc-page .btn-primary { box-shadow: 0 2px 8px rgba(14, 165, 233, .28); }
+.svc-page .btn-secondary { background: #FFFFFF; color: #0F766E; border: 1px solid #99F6E4; }
+.svc-page .btn-secondary:hover { background: #F0FDFA; border-color: #14B8A6; }
+.svc-page .btn-danger { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+.svc-page .form-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: #334155; margin-bottom: 3px; }
+.svc-page .form-control { padding: 7px 10px; font-size: .85rem; border-radius: 6px; }
+.svc-page .form-control:focus { border-color: #14B8A6; box-shadow: 0 0 0 2px rgba(20, 184, 166, .18); outline: 0; }
+
+.svc-page .modal-box { border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(15, 23, 42, .35); }
+.svc-page .modal-header { padding: 10px 16px; background: linear-gradient(90deg, #1E293B, #0F172A); border-bottom: 3px solid #0EA5E9; }
+.svc-page .modal-title { margin: 0; font-size: 1rem; font-weight: 700; color: #FFFFFF; }
+.svc-page .modal-close { color: #FFFFFF; opacity: .8; }
+.svc-page .modal-close:hover { opacity: 1; }
+.svc-page .modal-body { padding: 14px 16px; }
+.svc-page .modal-footer { padding: 10px 16px; gap: 8px; border-top: 1px solid #E2E8F0; }
+
+.svc-page .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.svc-page .svc-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.svc-page .summary-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed #E2E8F0; font-size: .86rem; }
+.svc-page .summary-row:last-child { border-bottom: 0; }
+.svc-page .summary-row span { color: #64748B; }
+.svc-page .summary-row strong { color: #0F172A; }
+
+.svc-page .timeline { display: grid; gap: 10px; }
+.svc-page .timeline-item { display: grid; grid-template-columns: 16px 1fr; gap: 10px; }
+.svc-page .timeline-dot { width: 10px; height: 10px; border-radius: 50%; background: #14B8A6; margin-top: 5px; }
+.svc-page .timeline-text { font-size: .85rem; color: #0F172A; }
+.svc-page .timeline-meta { font-size: .72rem; color: #64748B; margin-top: 2px; }
+
+.svc-page .empty-note { padding: 26px 12px; text-align: center; color: #64748B; font-style: italic; }
+
+/* Appointment calendar */
+.svc-page .svc-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.svc-page .svc-cal-head {
+    padding: 6px 0; text-align: center; font-size: .68rem; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase; color: #64748B;
+}
+.svc-page .svc-cal-cell {
+    min-height: 96px; padding: 4px 5px; background: #FFFFFF;
+    border: 1px solid #E2E8F0; border-radius: 6px;
+}
+.svc-page .svc-cal-cell.out { background: #F8FAFC; opacity: .72; }
+.svc-page .svc-cal-cell.today { border-color: #14B8A6; box-shadow: inset 0 0 0 1px #14B8A6; }
+.svc-page .svc-cal-day { font-size: .72rem; font-weight: 700; color: #475569; margin-bottom: 2px; }
+.svc-page .svc-cal-cell.today .svc-cal-day { color: #0D9488; }
+.svc-page .svc-cal-chip {
+    display: block; width: 100%; margin-top: 3px; padding: 2px 6px; border: 0; border-radius: 4px;
+    text-align: left; font-size: .66rem; font-weight: 600; line-height: 1.35;
+    background: #E0F2FE; color: #0369A1; cursor: pointer;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.svc-page .svc-cal-chip:hover { filter: brightness(.96); }
+.svc-page .svc-cal-chip.st-Confirmed { background: #DCFCE7; color: #15803D; }
+.svc-page .svc-cal-chip.st-Completed { background: #E2E8F0; color: #475569; }
+.svc-page .svc-cal-chip.st-Cancelled { background: #FEE2E2; color: #B91C1C; text-decoration: line-through; }
+.svc-page .svc-cal-more { font-size: .64rem; color: #64748B; margin-top: 2px; }
+
+@media (max-width: 700px) {
+    .svc-page .svc-cal-cell { min-height: 64px; }
+    .svc-page .svc-cal-chip { font-size: .6rem; }
+}
+
+@media (max-width: 900px) {
+    .svc-page .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .svc-page .svc-grid, .svc-page .svc-grid-3 { grid-template-columns: 1fr; }
+}
+
+@media print {
+    .no-print, .app-sidebar, .app-header, .page-header, .svc-page .btn { display: none !important; }
+    .app-main { margin-left: 0 !important; }
+    .app-content { padding: 0 !important; }
+    .svc-page .card { border: 0; box-shadow: none; }
+}

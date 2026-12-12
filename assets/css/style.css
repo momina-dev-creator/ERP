@@ -1,0 +1,1025 @@
+/* ==========================================================================
+   DIZOORA ERP - MASTER CSS SYSTEM
+   Multi-theme design system (7 themes, switched via data-theme on <html>)
+   Fully responsive: desktop, laptop, tablet & mobile
+
+   FILE STRUCTURE
+   1. Theme presets      -> raw palettes (--color-*)
+   2. Theme adapters     -> per-theme extras (shadows, link colour, on-accent)
+   3. Semantic tokens    -> what components actually use (--bg-*, --text-*, ...)
+   4. Base + components  -> buttons, cards, forms, alerts, tables, modals
+
+   USAGE
+   <html data-theme="cyan">  cyan (default) | emerald | indigo | amber
+                             crimson | dark | gold
+   No attribute = cyan (Electric Navy & Cyan).
+   data-theme="gold" restores the original Dizoora Navy & Gold look.
+
+   NOTE ON LEGACY NAMES
+   --primary-gold / --gold-light / --gold-glow / .btn-outline-gold are kept so
+   existing PHP views keep working. They now resolve to the ACTIVE theme's
+   accent colour, whatever it is.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+
+/* ==========================================================================
+   1. THEME PRESETS
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   THEME 0: Obsidian Gold (original Dizoora identity, opt-in)
+   -------------------------------------------------------------------------- */
+[data-theme="gold"] {
+  --color-primary: #0F172A;
+  --color-primary-light: #151E30;
+  --color-primary-dark: #0B1120;
+  --color-primary-rgb: 15, 23, 42;
+
+  --color-accent: #C9A84C;
+  --color-accent-teal: #E0C36A;
+  --color-accent-gradient: linear-gradient(135deg, #C9A84C 0%, #E0C36A 100%);
+  --color-accent-gradient-hover: linear-gradient(135deg, #B8973F 0%, #D4B75A 100%);
+  --color-accent-glow: rgba(201, 168, 76, 0.25);
+  --color-accent-hover: #E0C36A;
+  --color-accent-dark: #A88B3D;
+  --color-accent-light: rgba(201, 168, 76, 0.12);
+  --color-accent-subtle: rgba(201, 168, 76, 0.06);
+
+  --color-bg: #0B1120;
+  --color-card: #151E30;
+  --color-card-subtle: #0F172A;
+  --color-border: #26334A;
+  --color-border-light: rgba(38, 51, 74, 0.6);
+  --color-border-hover: rgba(201, 168, 76, 0.4);
+  --color-border-focus: #C9A84C;
+
+  --color-success: #22C55E;
+  --color-success-bg: rgba(34, 197, 94, 0.12);
+  --color-success-border: rgba(34, 197, 94, 0.3);
+  --color-success-text: #4ADE80;
+
+  --color-warning: #F59E0B;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.3);
+  --color-warning-text: #FBBF24;
+
+  --color-danger: #EF4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-danger-border: rgba(239, 68, 68, 0.3);
+  --color-danger-text: #F87171;
+
+  --color-info: #38BDF8;
+  --color-info-bg: rgba(56, 189, 248, 0.12);
+  --color-info-border: rgba(56, 189, 248, 0.3);
+  --color-info-text: #38BDF8;
+
+  --color-purple: #A78BFA;
+  --color-purple-bg: rgba(167, 139, 250, 0.12);
+  --color-purple-border: rgba(167, 139, 250, 0.3);
+  --color-purple-text: #C4B5FD;
+
+  --color-text-main: #F8FAFC;
+  --color-text-body: #CBD5E1;
+  --color-text-subtle: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-text-white: #FFFFFF;
+}
+
+
+/* --------------------------------------------------------------------------
+   Shared status palette for the five light themes (1-5).
+   Themes 2-5 do not define these, so they are declared once here.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme]),
+[data-theme="cyan"],
+[data-theme="emerald"],
+[data-theme="indigo"],
+[data-theme="amber"],
+[data-theme="crimson"] {
+  --color-border-light: #F1F5F9;
+
+  --color-success: #10B981;
+  --color-success-bg: #ECFDF5;
+  --color-success-border: #A7F3D0;
+  --color-success-text: #047857;
+
+  --color-warning: #F59E0B;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+  --color-warning-text: #B45309;
+
+  --color-danger: #EF4444;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+  --color-danger-text: #B91C1C;
+
+  --color-info: #3B82F6;
+  --color-info-bg: #EFF6FF;
+  --color-info-border: #BFDBFE;
+  --color-info-text: #1D4ED8;
+
+  --color-purple: #8B5CF6;
+  --color-purple-bg: #F5F3FF;
+  --color-purple-border: #DDD6FE;
+  --color-purple-text: #6D28D9;
+}
+
+
+/* --------------------------------------------------------------------------
+   THEME 1: Electric Navy & Cyan
+   -------------------------------------------------------------------------- */
+:root:not([data-theme]),
+[data-theme="cyan"] {
+  --color-primary: #0F172A;          /* Deep Slate Navy */
+  --color-primary-light: #1E293B;    /* Medium Slate */
+  --color-primary-dark: #070B14;     /* Deep Obsidian */
+  --color-primary-rgb: 15, 23, 42;
+
+  --color-accent: #0EA5E9;           /* Electric Cyan */
+  --color-accent-teal: #0D9488;      /* Sharp Vivid Teal */
+  --color-accent-gradient: linear-gradient(135deg, #0EA5E9 0%, #10B981 100%);
+  --color-accent-gradient-hover: linear-gradient(135deg, #0284C7 0%, #059669 100%);
+  --color-accent-glow: rgba(14, 165, 233, 0.35);
+  --color-accent-hover: #0284C7;
+  --color-accent-dark: #0369A1;
+  --color-accent-light: #E0F2FE;
+  --color-accent-subtle: #F0F9FF;
+
+  --color-bg: #F4F6FB;
+  --color-card: #FFFFFF;
+  --color-card-subtle: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-border-hover: #CBD5E1;
+  --color-border-focus: #0EA5E9;
+
+  --color-text-main: #0F172A;
+  --color-text-body: #334155;
+  --color-text-subtle: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-text-white: #FFFFFF;
+}
+
+
+/* --------------------------------------------------------------------------
+   THEME 2: Emerald Enterprise (Vivid Green & Emerald)
+   -------------------------------------------------------------------------- */
+[data-theme="emerald"] {
+  --color-primary: #064E3B;
+  --color-primary-light: #047857;
+  --color-primary-dark: #022C22;
+  --color-primary-rgb: 6, 78, 59;
+
+  --color-accent: #10B981;
+  --color-accent-teal: #059669;
+  --color-accent-gradient: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+  --color-accent-gradient-hover: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  --color-accent-glow: rgba(16, 185, 129, 0.35);
+  --color-accent-hover: #059669;
+  --color-accent-dark: #047857;
+  --color-accent-light: #D1FAE5;
+  --color-accent-subtle: #ECFDF5;
+
+  --color-bg: #F0FDF4;
+  --color-card: #FFFFFF;
+  --color-card-subtle: #F6FBF7;
+  --color-border: #E2E8F0;
+  --color-border-hover: #A7F3D0;
+  --color-border-focus: #10B981;
+
+  --color-text-main: #064E3B;
+  --color-text-body: #1F2937;
+  --color-text-subtle: #4B5563;
+  --color-text-muted: #9CA3AF;
+  --color-text-white: #FFFFFF;
+}
+
+
+/* --------------------------------------------------------------------------
+   THEME 3: Sapphire Indigo & Violet (Premium Corporate Indigo)
+   -------------------------------------------------------------------------- */
+[data-theme="indigo"] {
+  --color-primary: #1E1B4B;
+  --color-primary-light: #312E81;
+  --color-primary-dark: #0F172A;
+  --color-primary-rgb: 30, 27, 75;
+
+  --color-accent: #6366F1;
+  --color-accent-teal: #8B5CF6;
+  --color-accent-gradient: linear-gradient(135deg, #6366F1 0%, #A855F7 100%);
+  --color-accent-gradient-hover: linear-gradient(135deg, #4F46E5 0%, #9333EA 100%);
+  --color-accent-glow: rgba(99, 102, 241, 0.35);
+  --color-accent-hover: #4F46E5;
+  --color-accent-dark: #4338CA;
+  --color-accent-light: #EEF2FF;
+  --color-accent-subtle: #F5F3FF;
+
+  --color-bg: #F5F3FF;
+  --color-card: #FFFFFF;
+  --color-card-subtle: #FAF5FF;
+  --color-border: #E0E7FF;
+  --color-border-hover: #C7D2FE;
+  --color-border-focus: #6366F1;
+
+  --color-text-main: #1E1B4B;
+  --color-text-body: #374151;
+  --color-text-subtle: #6B7280;
+  --color-text-muted: #9CA3AF;
+  --color-text-white: #FFFFFF;
+}
+
+
+/* --------------------------------------------------------------------------
+   THEME 4: Sunset Amber & Orange (Warm Modern SaaS)
+   -------------------------------------------------------------------------- */
+[data-theme="amber"] {
+  --color-primary: #451A03;
+  --color-primary-light: #78350F;
+  --color-primary-dark: #290F02;
+  --color-primary-rgb: 69, 26, 3;
+
+  --color-accent: #F97316;
+  --color-accent-teal: #D97706;
+  --color-accent-gradient: linear-gradient(135deg, #F97316 0%, #F59E0B 100%);
+  --color-accent-gradient-hover: linear-gradient(135deg, #EA580C 0%, #D97706 100%);
+  --color-accent-glow: rgba(249, 115, 22, 0.35);
+  --color-accent-hover: #EA580C;
+  --color-accent-dark: #C2410C;
+  --color-accent-light: #FFEDD5;
+  --color-accent-subtle: #FFF7ED;
+
+  --color-bg: #FFFBEB;
+  --color-card: #FFFFFF;
+  --color-card-subtle: #FEF3C7;
+  --color-border: #FDE68A;
+  --color-border-hover: #FCD34D;
+  --color-border-focus: #F97316;
+
+  --color-text-main: #451A03;
+  --color-text-body: #374151;
+  --color-text-subtle: #78350F;
+  --color-text-muted: #B45309;
+  --color-text-white: #FFFFFF;
+}
+
+
+/* --------------------------------------------------------------------------
+   THEME 5: Crimson Rose & Slate (Bold Ruby Executive)
+   -------------------------------------------------------------------------- */
+[data-theme="crimson"] {
+  --color-primary: #881337;
+  --color-primary-light: #9F1239;
+  --color-primary-dark: #4C0519;
+  --color-primary-rgb: 136, 19, 55;
+
+  --color-accent: #F43F5E;
+  --color-accent-teal: #E11D48;
+  --color-accent-gradient: linear-gradient(135deg, #F43F5E 0%, #FB7185 100%);
+  --color-accent-gradient-hover: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%);
+  --color-accent-glow: rgba(244, 63, 94, 0.35);
+  --color-accent-hover: #E11D48;
+  --color-accent-dark: #BE123C;
+  --color-accent-light: #FFE4E6;
+  --color-accent-subtle: #FFF1F2;
+
+  --color-bg: #FFF1F2;
+  --color-card: #FFFFFF;
+  --color-card-subtle: #FFE4E6;
+  --color-border: #FECDD3;
+  --color-border-hover: #FDA4AF;
+  --color-border-focus: #F43F5E;
+
+  --color-text-main: #881337;
+  --color-text-body: #374151;
+  --color-text-subtle: #9F1239;
+  --color-text-muted: #BE123C;
+  --color-text-white: #FFFFFF;
+}
+
+
+/* --------------------------------------------------------------------------
+   THEME 6: Obsidian Dark Mode (Full Dark Canvas)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --color-primary: #0F172A;
+  --color-primary-light: #1E293B;
+  --color-primary-dark: #020617;
+  --color-primary-rgb: 15, 23, 42;
+
+  --color-accent: #38BDF8;
+  --color-accent-teal: #2DD4BF;
+  --color-accent-gradient: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+  --color-accent-gradient-hover: linear-gradient(135deg, #0284C7 0%, #6366F1 100%);
+  --color-accent-glow: rgba(56, 189, 248, 0.35);
+  --color-accent-hover: #0284C7;
+  --color-accent-dark: #0369A1;
+  --color-accent-light: #1E293B;
+  --color-accent-subtle: #0F172A;
+
+  --color-bg: #0B0F17;
+  --color-card: #1E293B;
+  --color-card-subtle: #0F172A;
+  --color-border: #334155;
+  --color-border-light: #1E293B;
+  --color-border-hover: #475569;
+  --color-border-focus: #38BDF8;
+
+  --color-success: #34D399;
+  --color-success-bg: rgba(52, 211, 153, 0.12);
+  --color-success-border: rgba(52, 211, 153, 0.3);
+  --color-success-text: #6EE7B7;
+
+  --color-warning: #FBBF24;
+  --color-warning-bg: rgba(251, 191, 36, 0.12);
+  --color-warning-border: rgba(251, 191, 36, 0.3);
+  --color-warning-text: #FDE047;
+
+  --color-danger: #F87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.12);
+  --color-danger-border: rgba(248, 113, 113, 0.3);
+  --color-danger-text: #FCA5A5;
+
+  --color-info: #60A5FA;
+  --color-info-bg: rgba(96, 165, 250, 0.12);
+  --color-info-border: rgba(96, 165, 250, 0.3);
+  --color-info-text: #93C5FD;
+
+  --color-purple: #A78BFA;
+  --color-purple-bg: rgba(167, 139, 250, 0.12);
+  --color-purple-border: rgba(167, 139, 250, 0.3);
+  --color-purple-text: #C4B5FD;
+
+  --color-text-main: #F8FAFC;
+  --color-text-body: #CBD5E1;
+  --color-text-subtle: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-text-white: #FFFFFF;
+}
+
+
+/* ==========================================================================
+   2. THEME ADAPTERS
+   Extras the presets don't define: light family (incl. the default), then
+   per-theme exceptions.
+   ========================================================================== */
+
+/* Dark family: Gold */
+[data-theme="gold"] {
+  color-scheme: dark;
+  --color-header: #0D1526;
+  --color-card-hover: #1B273D;
+  --color-link: var(--color-accent);
+  --color-accent-text: #E0C36A;
+  --color-on-accent: var(--color-primary-dark);
+  --color-shadow: rgba(0, 0, 0, 0.3);
+  --color-overlay: rgba(11, 17, 32, 0.82);
+}
+
+/* Light family: Cyan, Emerald, Indigo, Amber, Crimson */
+:root:not([data-theme]),
+[data-theme="cyan"],
+[data-theme="emerald"],
+[data-theme="indigo"],
+[data-theme="amber"],
+[data-theme="crimson"] {
+  color-scheme: light;
+  --color-header: var(--color-card);
+  --color-card-hover: var(--color-accent-subtle);
+  --color-link: var(--color-accent-dark);
+  --color-accent-text: var(--color-accent-dark);
+  --color-on-accent: var(--color-primary-dark);
+  --color-shadow: rgba(var(--color-primary-rgb), 0.10);
+  --color-overlay: rgba(var(--color-primary-rgb), 0.55);
+}
+
+/* Accents that need white text for contrast */
+[data-theme="indigo"],
+[data-theme="crimson"] {
+  --color-on-accent: var(--color-text-white);
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-header: var(--color-card-subtle);
+  --color-card-hover: #273449;
+  --color-link: var(--color-accent);
+  --color-accent-text: var(--color-accent);
+  --color-on-accent: var(--color-primary-dark);
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  --color-overlay: rgba(2, 6, 23, 0.8);
+}
+
+
+/* ==========================================================================
+   3. SEMANTIC TOKENS (components use ONLY these)
+   Declared on :root AND [data-theme] so theming also works if the attribute
+   is placed on <body> or a wrapper instead of <html>.
+   ========================================================================== */
+:root,
+[data-theme] {
+    /* Surfaces */
+    --bg-main: var(--color-bg);
+    --bg-sidebar: var(--color-primary);
+    --bg-header: var(--color-header);
+    --bg-card: var(--color-card);
+    --bg-card-hover: var(--color-card-hover);
+    --bg-subtle: var(--color-card-subtle);      /* inputs, table heads, alt sections */
+    --bg-footer: var(--color-primary-dark);
+
+    /* Accent (legacy "gold" names kept for compatibility) */
+    --primary-gold: var(--color-accent);
+    --gold-light: var(--color-accent-text);
+    --gold-glow: var(--color-accent-glow);
+    --accent-gradient: var(--color-accent-gradient);
+    --accent-gradient-hover: var(--color-accent-gradient-hover);
+    --accent-text: var(--color-accent-text);
+    --link: var(--color-link);
+    --on-accent: var(--color-on-accent);
+
+    /* Accent tints */
+    --accent-a08: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    --accent-a12: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    --accent-a20: color-mix(in srgb, var(--color-accent) 20%, transparent);
+    --accent-a30: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    --accent-a40: color-mix(in srgb, var(--color-accent) 40%, transparent);
+
+    /* Text */
+    --text-primary: var(--color-text-main);
+    --text-secondary: var(--color-text-subtle);
+    --text-muted: var(--color-text-muted);
+
+    /* Text on always-dark surfaces (sidebar, landing footer) */
+    --on-dark: rgba(255, 255, 255, 0.72);
+    --on-dark-strong: var(--color-text-white);
+    --on-dark-muted: rgba(255, 255, 255, 0.45);
+    --on-dark-border: rgba(255, 255, 255, 0.08);
+    --on-dark-hover: rgba(255, 255, 255, 0.07);
+    --on-dark-footer: rgba(0, 0, 0, 0.2);
+
+    /* Borders */
+    --border-color: var(--color-border);
+    --border-light: var(--color-border-light);
+    --border-hover: var(--color-border-hover);
+    --border-focus: var(--color-border-focus);
+
+    /* Status */
+    --success: var(--color-success);
+    --success-bg: var(--color-success-bg);
+    --success-border: var(--color-success-border);
+    --success-text: var(--color-success-text);
+
+    --warning: var(--color-warning);
+    --warning-bg: var(--color-warning-bg);
+    --warning-border: var(--color-warning-border);
+    --warning-text: var(--color-warning-text);
+
+    --danger: var(--color-danger);
+    --danger-bg: var(--color-danger-bg);
+    --danger-border: var(--color-danger-border);
+    --danger-text: var(--color-danger-text);
+
+    --info: var(--color-info);
+    --info-bg: var(--color-info-bg);
+    --info-border: var(--color-info-border);
+    --info-text: var(--color-info-text);
+
+    /* Effects */
+    --shadow-card: 0 8px 30px var(--color-shadow);
+    --shadow-gold: 0 4px 15px var(--accent-a20);
+    --overlay: var(--color-overlay);
+
+    /* Non-colour tokens */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ==========================================================================
+   4. BASE & COMPONENTS
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--accent-text);
+}
+
+/* --- BUTTONS --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    min-height: 42px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-gold);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--accent-gradient-hover);
+    box-shadow: 0 6px 22px var(--gold-glow);
+    transform: translateY(-1px);
+    color: var(--on-accent);
+}
+
+.btn-secondary {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: color-mix(in srgb, var(--bg-card-hover), var(--text-primary) 8%);
+    border-color: var(--accent-a40);
+    transform: translateY(-1px);
+    color: var(--text-primary);
+}
+
+.btn-outline-gold {
+    background: transparent;
+    color: var(--link);
+    border: 1px solid var(--primary-gold);
+}
+
+/* Header "Setup Guide" button: soft accent fill so it stands apart from Logout. */
+.header-guide-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-a12);
+    white-space: nowrap;
+}
+
+.btn-outline-gold:hover {
+    background: var(--accent-a12);
+    color: var(--accent-text);
+    border-color: var(--accent-text);
+}
+
+.btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #FFF;
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    min-height: 34px;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 14px 28px;
+    min-height: 50px;
+    font-size: 1.05rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* --- CARDS --- */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 24px;
+    transition: var(--transition);
+}
+
+.card-hoverable:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-a40);
+    transform: translateY(-2px);
+}
+
+/* --- FORMS & INPUTS --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    min-height: 44px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-a20);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%2394A3B8' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Form Responsive Grid Utilities */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+.form-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.file-upload-box {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    text-align: center;
+    background: var(--bg-subtle);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.file-upload-box:hover {
+    border-color: var(--primary-gold);
+    background: var(--bg-card);
+}
+
+/* --- ALERTS & BADGES --- */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+    position: relative;
+    border: 1px solid transparent;
+    word-break: break-word;
+}
+
+.alert-success {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+}
+
+.alert-danger {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+}
+
+.alert-warning {
+    background: var(--warning-bg);
+    border-color: var(--warning-border);
+    color: var(--warning-text);
+}
+
+.alert-info {
+    background: var(--info-bg);
+    border-color: var(--info-border);
+    color: var(--info-text);
+}
+
+.alert-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    padding: 4px;
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-border);
+}
+
+.badge-warning {
+    background: var(--warning-bg);
+    color: var(--warning-text);
+    border: 1px solid var(--warning-border);
+}
+
+.badge-danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+}
+
+.badge-info {
+    background: var(--info-bg);
+    color: var(--info-text);
+    border: 1px solid var(--info-border);
+}
+
+.badge-secondary {
+    background: color-mix(in srgb, var(--color-text-subtle) 15%, transparent);
+    color: var(--text-secondary);
+    border: 1px solid color-mix(in srgb, var(--color-text-subtle) 30%, transparent);
+}
+
+/* --- DATA TABLES (FULL MOBILE SCROLL & WRAPPING) --- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.data-table {
+    width: 100%;
+    min-width: 620px; /* Ensures table layout never squishes on small screens */
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    background: var(--bg-subtle);
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 16px 18px;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.data-table tbody tr {
+    transition: var(--transition);
+}
+
+.data-table tbody tr:hover {
+    background: var(--bg-card-hover);
+}
+
+/* --- MODALS --- */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--overlay);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    padding: 16px;
+}
+
+.modal-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px var(--color-shadow);
+    transform: scale(0.95);
+    transition: var(--transition);
+}
+
+.modal-backdrop.show .modal-box {
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Read-only record viewer (View buttons in tables) */
+.dz-view-grid {
+    display: grid;
+    gap: 0;
+}
+.dz-view-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.dz-view-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+.dz-view-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+}
+.dz-view-value {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+@media (max-width: 560px) {
+    .dz-view-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-gold);
+}
+
+/* Responsive Utilities & Media Queries */
+@media (max-width: 768px) {
+    .card {
+        padding: 16px;
+    }
+    .form-grid-2, .form-grid-3, .form-grid-4 {
+        grid-template-columns: 1fr;
+    }
+    .modal-box {
+        padding: 0;
+    }
+    .modal-header {
+        padding: 16px;
+    }
+    .modal-body {
+        padding: 16px;
+    }
+    .modal-footer {
+        padding: 12px 16px;
+    }
+    .btn-lg {
+        padding: 12px 20px;
+        font-size: 0.98rem;
+    }
+}

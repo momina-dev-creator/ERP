@@ -1,0 +1,186 @@
+/* ==========================================================================
+   DIZOORA ERP - FINANCE & ACCOUNTING SKIN
+   Builds on product_theme.css (.dash tokens, tables, buttons, forms) so the
+   books match the rest of the workspace: navy headers, accent tabs, compact
+   accounting tables and a clean printed statement.
+   ========================================================================== */
+
+/* ---------- Section tab bar ---------- */
+.fin-nav {
+    margin: 0 0 10px;
+    padding: 6px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+}
+.fin-nav-track {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.fin-nav-track::-webkit-scrollbar { height: 6px; }
+.fin-nav-track::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 6px; }
+
+.fin-tab {
+    flex: none;
+    padding: 5px 11px;
+    font-size: .76rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #334155;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    transition: background .12s, color .12s, border-color .12s;
+}
+.fin-tab:hover { color: var(--navy); background: #EEF2F7; border-color: #CBD5E1; }
+.fin-tab.active {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--navy-2), var(--navy));
+    border-color: var(--navy);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .18);
+}
+
+/* ---------- Filter bars ---------- */
+.fin-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.fin-filter .form-group { margin-bottom: 0; min-width: 140px; }
+.fin-filter .form-control { padding: 6px 9px; font-size: .82rem; }
+
+/* ---------- Two / three column panels ---------- */
+.fin-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fin-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1000px) {
+    .fin-grid-2, .fin-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ---------- Accounting tables ---------- */
+.dash .fin-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dash .data-table thead th.fin-num { text-align: right; }
+.dash .fin-num-wide { min-width: 108px; }
+.dash .fin-total-row td {
+    font-weight: 800;
+    color: var(--navy);
+    background: #F1F5F9 !important;
+    border-top: 2px solid var(--navy-2);
+    border-bottom: 0;
+}
+.dash .fin-subtotal-row td {
+    font-weight: 700;
+    background: #F8FAFC !important;
+    border-top: 1px solid #CBD5E1;
+}
+.dash .fin-section-row td {
+    padding: 6px 12px;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    color: #475569;
+    background: #EEF2F7 !important;
+}
+.dash .fin-neg { color: #B91C1C; }
+.dash .fin-pos { color: #15803D; }
+.dash .fin-muted { color: var(--muted); }
+.dash .fin-empty {
+    padding: 26px 14px;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+}
+.dash .fin-note {
+    margin-top: 10px;
+    padding: 9px 12px;
+    font-size: .8rem;
+    color: #334155;
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+}
+.dash .fin-inline-form { display: inline; }
+
+/* ---------- Account picker rows (journal / budgets) ---------- */
+.dash .fin-lines { display: flex; flex-direction: column; gap: 8px; }
+.dash .fin-line-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 34px;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 10px;
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+.dash .fin-line-row .form-control { padding: 6px 9px; font-size: .82rem; }
+.dash .fin-line-row .fin-num { text-align: right; }
+@media (max-width: 900px) {
+    .dash .fin-line-row { grid-template-columns: 1fr 1fr; }
+    .dash .fin-line-row > :nth-child(1),
+    .dash .fin-line-row > :nth-child(2) { grid-column: 1 / -1; }
+}
+
+/* ---------- Journal balance strip ---------- */
+.fin-balance-strip {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #334155;
+    background: #F1F5F9;
+    border: 1px dashed #CBD5E1;
+    border-radius: 6px;
+}
+.fin-balance-strip .ok { color: #15803D; }
+.fin-balance-strip .bad { color: #B91C1C; }
+
+/* ---------- Statement / print ---------- */
+.fin-print-head { display: none; }
+.fin-statement-meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.fin-statement-meta h2 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--navy); }
+.fin-statement-meta p { margin: 1px 0 0; font-size: .8rem; color: var(--muted); }
+
+@media print {
+    .app-sidebar,
+    .app-header,
+    .fin-nav,
+    .page-header .btn,
+    .page-header .qa-bar,
+    .no-print { display: none !important; }
+
+    .app-main { margin-left: 0 !important; }
+    .app-content { padding: 0 !important; }
+    body { background: #FFFFFF !important; }
+    .dash .page-header { border: 0; box-shadow: none; padding: 0 0 8px; background: #FFFFFF; }
+    .dash .card { border: 1px solid #CBD5E1; box-shadow: none; break-inside: avoid; }
+    .dash .data-table thead th { color: #0F172A !important; background: #E2E8F0 !important; border-bottom: 2px solid #0F172A !important; }
+    .dash .data-table tbody td { color: #0F172A !important; background: #FFFFFF !important; }
+    .fin-print-head { display: block; margin-bottom: 10px; }
+    .fin-print-head h1 { margin: 0; font-size: 1.15rem; }
+    .fin-print-head p { margin: 2px 0 0; font-size: .8rem; color: #334155; }
+    @page { margin: 14mm; }
+}
