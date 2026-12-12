@@ -1,9 +1,19 @@
 {
-  "functions": {
-    "**/*.php": {
-      "runtime": "vercel-php@0.7.2"
+  "version": 2,
+  "builds": [
+    {
+      "src": "*.php",
+      "use": "vercel-php@0.7.2"
+    },
+    {
+      "src": "(auth|config|database|finance|includes|platform|product|service)/**/*.php",
+      "use": "vercel-php@0.7.2"
+    },
+    {
+      "src": "assets/**",
+      "use": "@vercel/static"
     }
-  },
+  ],
   "routes": [
     { "src": "/assets/(.*)", "dest": "/assets/$1" },
     { "src": "/(.*)", "dest": "/$1" }
